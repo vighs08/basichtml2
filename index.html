@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithms Explained - Bubble, Selection, Insertion, Merge, Quick</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary-color: #007bff; /* Bootstrap primary blue */
+            --secondary-color: #6c757d; /* Bootstrap secondary gray */
+            --light-bg: #f8f9fa; /* Light background for sections */
+            --dark-text: #212529;
+            --info-color: #17a2b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .header-section {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .algorithm-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 2rem;
+            background-color: white;
+        }
+
+        .algorithm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header-custom {
+            background-color: var(--light-bg);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            padding: 1rem 1.5rem;
+        }
+
+        .section-title {
+            color: var(--info-color);
+            border-left: 5px solid var(--info-color);
+            padding-left: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .working-example {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .advantages, .disadvantages {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .advantages li:before {
+            content: '✅';
+            margin-right: 8px;
+        }
+
+        .disadvantages li:before {
+            content: '❌';
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-section text-center">
+        <div class="container">
+            <h1>🚀 Sorting Algorithms</h1>
+            <p class="lead">A Comprehensive Guide to Bubble, Selection, Insertion, Merge, and Quick Sort</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="mb-5 p-4 rounded" style="background-color: #e9ecef;">
+            <h2 class="section-title">What is Sorting?</h2>
+            <ul>
+                <li>Sorting is the process of placing elements from a collection in some kind of **sorted order**.</li>
+                <li>Sorting can be done in **ascending** and **descending** order.</li>
+                <li>It arranges the data in a sequence which makes **searching easier**.</li>
+                <li>Some of the examples of sorting in real-life scenarios:
+                    <ul>
+                        <li>**Telephone Directory** &minus; The telephone directory stores the telephone numbers of people sorted by their names, so that the names can be searched easily.</li>
+                        <li>**Dictionary** &minus; The dictionary stores words in an alphabetical order so that searching of any word becomes easy.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="card algorithm-card shadow-lg">
+                        <div class="card-header-custom bg-info text-white">
+                            Bubble Sort 🧼
+                        </div>
+                        <div class="card-body">
+                            <h4 class="section-title">Concept & Working</h4>
+                            <ul>
+                                <li>Bubble sort is a **simple sorting algorithm**.</li>
+                                <li>This sorting algorithm is a **comparison-based algorithm** in which each pair of **adjacent elements** are compared and the elements are **swapped** if they are not in order.</li>
+                                <li>This algorithm is **not suitable for large data sets** as its average and worst case complexity are of $O(n^2)$ where $n$ is the number of items.</li>
+                            </ul>
+
+                            <p><strong>Good Understanding:</strong> The algorithm repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted. It gets its name because smaller elements "bubble" to the top (beginning) of the list with each pass.</p>
+
+                            <h5 class="mt-4">Live Concept & Working Example</h5>
+                            <p><strong>Example:</strong> Sorting $[5, 1, 4, 2, 8]$</p>
+                            <div class="working-example">
+                                **Pass 1:**
+                                (5 1 4 2 8) $\rightarrow$ (1 5 4 2 8) [Swap 5 and 1]
+                                (1 5 4 2 8) $\rightarrow$ (1 4 5 2 8) [Swap 5 and 4]
+                                (1 4 5 2 8) $\rightarrow$ (1 4 2 5 8) [Swap 5 and 2]
+                                (1 4 2 5 8) $\rightarrow$ (1 4 2 5 8) [No swap, 8 is largest, "bubbled" to end]
+                                **Pass 2:**
+                                (1 4 2 5 8) $\rightarrow$ (1 4 2 5 8)
+                                (1 4 2 5 8) $\rightarrow$ (1 2 4 5 8) [Swap 4 and 2]
+                                ... **Sorted Array: [1, 2, 4, 5, 8]**
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h6>Advantages</h6>
+                                    <ul class="advantages">
+                                        <li>Easy to understand and implement.</li>
+                                        <li>Requires very little memory space (in-place sort).</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Disadvantages</h6>
+                                    <ul class="disadvantages">
+                                        <li>Very slow for large datasets ($O(n^2)$ complexity).</li>
+                                        <li>Inefficient as it performs many unnecessary swaps.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               <h5 class="mt-4">Bubble Sort Images</h5>
+               <div class="row mt-3">
+
+    <!-- Image 1 -->
+    <div class="col-md-4 mb-3">
+        <img src="images/bubble1.png" 
+             class="img-fluid rounded shadow" 
+             alt="Bubble Sort Working">
+    </div>
+
+    <!-- Image 2 -->
+    <div class="col-md-4 mb-3">
+        <img src="images/bubble2.png" 
+             class="img-fluid rounded shadow" 
+             alt="Bubble Sort Example">
+    </div>
+
+    <!-- Image 3 -->
+    <div class="col-md-4 mb-3">
+        <img src="images/bubble3.png" 
+             class="img-fluid rounded shadow" 
+             alt="Bubble Sort Step 1">
+    </div>
+
+    <!-- Image 4 -->
+    <div class="col-md-4 mb-3">
+        <img src="images/bubble4.png" 
+             class="img-fluid rounded shadow" 
+             alt="Bubble Sort Step 2">
+    </div>
+
+    <!-- Image 5 -->
+    <div class="col-md-4 mb-3">
+        <img src="images/bubble5.png" 
+             class="img-fluid rounded shadow" 
+             alt="Bubble Sort Step 3">
+    </div>
+
+    <!-- Image 6 -->
+    <div class="col-md-4 mb-3">
+        <img src="images/bubble6.png" 
+             class="img-fluid rounded shadow" 
+             alt="Bubble Sort Step 4">
+    </div>
+
+</div>
+
+                
+
+                <div class="col-lg-12">
+                    <div class="card algorithm-card shadow-lg">
+                        <div class="card-header-custom bg-warning text-dark">
+                            Selection Sort 📌
+                        </div>
+                        <div class="card-body">
+                            <h4 class="section-title">Concept & Working</h4>
+                            <ul>
+                                <li>Selection Sort is an **in-place comparison-based algorithm** in which the list is divided into two parts:
+                                    <ul>
+                                        <li>the **sorted part** at the left end and</li>
+                                        <li>the **unsorted part** at the right end.</li>
+                                    </ul>
+                                </li>
+                                <li>Initially, the sorted part is empty and the unsorted part is the entire list.</li>
+                                <li>It finds the **smallest element** in the unsorted array and **exchanges it with the element in the current position** (first position of the unsorted part). This process continues until the entire array is sorted.</li>
+                            </ul>
+
+                            <p><strong>Good Understanding:</strong> In each iteration, the algorithm finds the minimum element from the unsorted subarray and puts it at the beginning of the sorted subarray. It "selects" the smallest element and swaps it into its correct position.</p>
+
+                            <h5 class="mt-4">Live Concept & Working Example</h5>
+                            <p><strong>Example:</strong> Sorting $[64, 25, 12, 22, 11]$</p>
+                            <div class="working-example">
+                                **Initial Array:** [64, 25, 12, 22, 11]
+                                **1st Pass:** Smallest is 11. Swap 11 and 64 (current first).
+                                **Array:** $\mathbf{[11]}, 25, 12, 22, 64$
+                                **2nd Pass:** Smallest in unsorted [25, 12, 22, 64] is 12. Swap 12 and 25 (current second).
+                                **Array:** $\mathbf{[11, 12]}, 25, 22, 64$
+                                **3rd Pass:** Smallest in unsorted [25, 22, 64] is 22. Swap 22 and 25.
+                                **Array:** $\mathbf{[11, 12, 22]}, 25, 64$
+                                ... **Sorted Array: [11, 12, 22, 25, 64]**
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h6>Advantages</h6>
+                                    <ul class="advantages">
+                                        <li>Simple to implement (easy logic).</li>
+                                        <li>Performs well on small lists.</li>
+                                        <li>**Minimum number of swaps:** It only performs $n$ swaps, making it useful when data writes are expensive.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Disadvantages</h6>
+                                    <ul class="disadvantages">
+                                        <li>High time complexity ($O(n^2)$) for both average and worst cases.</li>
+                                        <li>Inefficient on large lists.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mt-4">Selection Sort Images</h5>
+<div class="row mt-3">
+
+    <div class="col-md-4 mb-3">
+        <img src="images/selection1.png" class="img-fluid rounded shadow" alt="Selection Sort Step 1">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <img src="images/selection2.png" class="img-fluid rounded shadow" alt="Selection Sort Step 2">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <img src="images/selection3.png" class="img-fluid rounded shadow" alt="Selection Sort Step 3">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <img src="images/selection4.png" class="img-fluid rounded shadow" alt="Selection Sort Step 4">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <img src="images/selection5.png" class="img-fluid rounded shadow" alt="Selection Sort Step 5">
+    </div>
+
+   
+</div>
+
+
+                <div class="col-lg-12">
+                    <div class="card algorithm-card shadow-lg">
+                        <div class="card-header-custom bg-success text-white">
+                            Insertion Sort 🃏
+                        </div>
+                        <div class="card-body">
+                            <h4 class="section-title">Concept & Working</h4>
+                            <ul>
+                                <li>Insertion sort is a simple sorting algorithm, which sorts the list/array by **shifting elements one by one**.</li>
+                                <li>Insertion sort works like the way we sort **playing cards** in our hands.</li>
+                                <li>It always starts with the second element as the **key**. The key is compared with the elements ahead of it and is **put in the right place**.</li>
+                                <li>It has less space complexity like bubble sort, requiring **single additional memory space** (in-place).</li>
+                            </ul>
+
+                            <p><strong>Good Understanding:</strong> The algorithm builds the final sorted array (or list) one item at a time. It iterates through the input elements and consumes one input element in each iteration, growing a sorted output list. At each iteration, the algorithm removes one element from the input data and finds the location within the sorted list where that element belongs, and inserts it there.</p>
+
+                            <h5 class="mt-4">Live Concept & Working Example</h5>
+                            <p><strong>Example:</strong> Sorting $[12, 11, 13, 5, 6]$</p>
+                            <div class="working-example">
+                                **Initial Array:** [12, 11, 13, 5, 6]
+                                **Step 1 (Key=11):** Compare 11 with 12. Shift 12 and insert 11.
+                                **Array:** $\mathbf{[11, 12]}, 13, 5, 6$
+                                **Step 2 (Key=13):** Compare 13 with 12, 11. 13 is greater than both.
+                                **Array:** $\mathbf{[11, 12, 13]}, 5, 6$
+                                **Step 3 (Key=5):** Compare 5 with 13, 12, 11. Shift all three and insert 5 at start.
+                                **Array:** $\mathbf{[5, 11, 12, 13]}, 6$
+                                **Step 4 (Key=6):** Compare 6 with 13, 12, 11. Insert 6 after 5.
+                                **Array:** $\mathbf{[5, 6, 11, 12, 13]}$
+                                ... **Sorted Array: [5, 6, 11, 12, 13]**
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h6>Advantages</h6>
+                                    <ul class="advantages">
+                                        <li>Simple implementation.</li>
+                                        <li>Efficient for **small arrays** or arrays that are **nearly sorted**.</li>
+                                        <li>More efficient in practice than Bubble and Selection Sort.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Disadvantages</h6>
+                                    <ul class="disadvantages">
+                                        <li>High time complexity ($O(n^2)$) for large, unsorted arrays.</li>
+                                        <li>Requires a lot of element shifts in the worst case.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h5 class="mt-4">Insertion Sort Images</h5>
+<div class="row mt-3">
+
+    <div class="col-md-4 mb-3">
+        <img src="images/insertion1.png" class="img-fluid rounded shadow" alt="Insertion Sort Step 1">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <img src="images/insertion2.png" class="img-fluid rounded shadow" alt="Insertion Sort Step 2">
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <img src="images/insertion3.png" class="img-fluid rounded shadow" alt="Insertion Sort Step 3">
+    </div>
+
+   
+</div>
+
+
+                <div class="col-lg-12">
+                    <div class="card algorithm-card shadow-lg">
+                        <div class="card-header-custom bg-danger text-white">
+                            Merge Sort 🔗
+                        </div>
+                        <div class="card-body">
+                            <h4 class="section-title">Concept & Working</h4>
+                            <p>Merge Sort is a powerful, **comparison-based** algorithm that follows the **Divide and Conquer** paradigm.</p>
+                            <h5 class="mt-2">The Divide and Conquer Process:</h5>
+                            <ol>
+                                <li>**Divide:** The unsorted list is recursively divided into $N$ sublists, each containing one element (a list of one element is considered sorted).</li>
+                                <li>**Conquer (Merge):** Sublists are repeatedly merged to produce new sorted sublists until there is only one sorted list remaining. This merging step is crucial and where the comparisons happen.</li>
+                            </ol>
+                            <p><strong>Good Understanding:</strong> It is highly efficient and guaranteed to have a worst-case time complexity of $O(n \log n)$. It is a **stable** sorting algorithm (maintains the relative order of equal elements) and is often used for external sorting.</p>
+
+                            <h5 class="mt-4">Live Concept & Working Example</h5>
+                            <p><strong>Example:</strong> Sorting $[38, 27, 43, 3, 9, 82, 10]$</p>
+                            <div class="working-example">
+                                **Divide:**
+                                $[38, 27, 43, 3]$ and $[9, 82, 10]$
+                                $\rightarrow$ $[38, 27]$, $[43, 3]$ and $[9, 82]$, $[10]$
+                                $\rightarrow$ $[38], [27], [43], [3], [9], [82], [10]$ (Base Case)
+                                
+                                **Merge (Conquer):**
+                                $\rightarrow$ $[27, 38]$, $[3, 43]$ and $[9, 82]$, $[10]$
+                                $\rightarrow$ $[3, 27, 38, 43]$ and $[9, 10, 82]$
+                                $\rightarrow$ **[3, 9, 10, 27, 38, 43, 82]**
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h6>Advantages</h6>
+                                    <ul class="advantages">
+                                        <li>Guaranteed $O(n \log n)$ time complexity (efficient for large lists).</li>
+                                        <li>It is a **stable** sort.</li>
+                                        <li>Can be easily parallelized.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Disadvantages</h6>
+                                    <ul class="disadvantages">
+                                        <li>Requires an additional $O(n)$ space for the auxiliary arrays used during the merge step (not an in-place sort).</li>
+                                        <li>Slower than some other $O(n \log n)$ algorithms (like Quicksort) for smaller datasets due to overhead.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <h5 class="mt-4">Merge Sort Images</h5>
+
+<div class="d-flex justify-content-center mt-3">
+    <img src="images/Merge.png" class="img-fluid rounded shadow" alt="Merge Sort Image">
+</div>
+
+
+   
+
+</div>
+
+                <div class="col-lg-12">
+                    <div class="card algorithm-card shadow-lg">
+                        <div class="card-header-custom bg-primary text-white">
+                            Quick Sort ⚡
+                        </div>
+                        <div class="card-body">
+                            <h4 class="section-title">Concept & Working</h4>
+                            <p>The quicksort algorithm follows the **divide-and-conquer approach**. Divide and Conquer is a technique of breaking down the algorithms into subproblems, solving the subproblems, and combining the results back together to solve the original problem.</p>
+                            <ul>
+                                <li>Quicksort is the **widely used** sorting algorithm that makes $O(n \log n)$ comparisons in an **average case** for sorting an array of $n$ elements. It is a faster and a highly efficient sorting algorithm.</li>
+                                <li>Quicksort picks an element as a **pivot**, and then it **partitions** the given array around the picked pivot element.</li>
+                            </ul>
+
+                            <h5 class="mt-2">The Quicksort Steps:</h5>
+                            <ol>
+                                <li>**Divide:** Pick a **pivot** element. Partition or rearrange the array into two sub-arrays such that:
+                                    <ul>
+                                        <li>Each element in the left sub-array is $\leq$ the pivot.</li>
+                                        <li>Each element in the right sub-array is $\gt$ the pivot.</li>
+                                    </ul>
+                                </li>
+                                <li>**Conquer:** Recursively sort the two sub-arrays with Quicksort.</li>
+                                <li>**Combine:** The array is already sorted, so the combine step is trivial (the sorted sub-arrays are joined together).</li>
+                            </ol>
+
+                            <p><strong>Good Understanding:</strong> Quicksort's efficiency comes from the fact that it does not require auxiliary storage for merging (it's an **in-place** sort), and it tends to make very good comparisons, resulting in a low constant factor in its $O(n \log n)$ average case complexity.</p>
+
+                            <h5 class="mt-4">Live Concept & Working Example</h5>
+                            <p><strong>Example:</strong> Sorting $[10, 80, 30, 90, 40, 50, 70]$ (Using 70 as the Pivot)</p>
+                            <div class="working-example">
+                                **Initial Array:** [10, 80, 30, 90, 40, 50, $\mathbf{70}$]
+                                **Partition 1 (Pivot=70):** Elements $\leq 70$ move left, $\gt 70$ move right.
+                                **Array:** $[\mathbf{10, 30, 40, 50}]$, 70, $[\mathbf{90, 80}]$
+                                **Recursively sort left sub-array:** $[10, 30, 40, 50]$ (Already sorted)
+                                **Recursively sort right sub-array (Pivot=80):** $[90, \mathbf{80}]$
+                                **Resulting Array:** [10, 30, 40, 50, 70, 80, 90]
+                                ... **Sorted Array: [10, 30, 40, 50, 70, 80, 90]**
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h6>Advantages</h6>
+                                    <ul class="advantages">
+                                        <li>Fastest sorting algorithm on average ($O(n \log n)$ average case).</li>
+                                        <li>**In-place** sort (requires minimal additional space).</li>
+                                        <li>Excellent **locality of reference** (better cache performance).</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Disadvantages</h6>
+                                    <ul class="disadvantages">
+                                        <li>Worst-case complexity is $O(n^2)$ (occurs with a poorly chosen pivot on already sorted/reverse-sorted data).</li>
+                                        <li>It is an **unstable** sort (relative order of equal elements is not preserved).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="mt-3 d-flex justify-content-center">
+    <img src="images/quick1.png" class="img-fluid rounded shadow" alt="Quick Sort Step 1">
+</div>
+
+
+        </section>
+        
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">&copy; 2025 Sorting Algorithms Guide. Built with HTML, CSS, and Bootstrap.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
