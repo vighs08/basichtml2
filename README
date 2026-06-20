@@ -1,0 +1,154 @@
+# 🚀 Sorting Algorithms — Comprehensive HTML Guide
+
+A beginner-friendly, single-page static website that explains **five core sorting algorithms** with concept walkthroughs, step-by-step worked examples, illustrated diagrams, and pros/cons for each algorithm.
+
+> Covers: Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, and Quick Sort.
+
+---
+
+## 🌐 Live Preview
+
+Open `index.html` directly in any browser — no server, build tools, or installation required.
+
+---
+
+## 📁 Project Structure
+
+```
+basichtml2/
+├── index.html              # Main (and only) page
+└── images/
+    ├── bubble1.png         # Bubble Sort diagrams (x6)
+    ├── bubble2.png
+    ├── bubble3.png
+    ├── bubble4.png
+    ├── bubble5.png
+    ├── bubble6.png
+    ├── selection1.png      # Selection Sort diagrams (x5)
+    ├── selection2.png
+    ├── selection3.png
+    ├── selection4.png
+    ├── selection5.png
+    ├── insertion1.png      # Insertion Sort diagrams (x3)
+    ├── insertion2.png
+    ├── insertion3.png
+    ├── Merge.png           # Merge Sort diagram (x1)
+    └── quick1.png          # Quick Sort diagram (x1)
+```
+
+---
+
+## 📖 What's Covered
+
+### Intro — What is Sorting?
+- Definition and purpose of sorting
+- Real-life analogies: telephone directories and dictionaries
+
+---
+
+### 🧼 Bubble Sort
+- Comparison-based, adjacent-element swapping
+- Step-by-step example: `[5, 1, 4, 2, 8]`
+- **Complexity:** O(n²) average and worst case
+- Pros: easy to implement, in-place
+- Cons: slow for large datasets, many unnecessary swaps
+- 6 visual diagrams
+
+---
+
+### 📌 Selection Sort
+- Divides array into sorted and unsorted parts; repeatedly selects minimum
+- Step-by-step example: `[64, 25, 12, 22, 11]`
+- **Complexity:** O(n²) — but only performs *n* swaps (useful when writes are expensive)
+- Pros: simple, good for small lists, minimal swaps
+- Cons: slow for large lists
+- 5 visual diagrams
+
+---
+
+### 🃏 Insertion Sort
+- Builds sorted array one element at a time, like sorting playing cards
+- Step-by-step example: `[12, 11, 13, 5, 6]`
+- **Complexity:** O(n²) worst case, but efficient for nearly-sorted arrays
+- Pros: simple, efficient for small/nearly-sorted data, in-place
+- Cons: slow for large unsorted arrays, many element shifts
+- 3 visual diagrams
+
+---
+
+### 🔗 Merge Sort
+- Divide and Conquer: recursively splits then merges sorted sublists
+- Step-by-step example: `[38, 27, 43, 3, 9, 82, 10]`
+- **Complexity:** O(n log n) guaranteed — stable sort
+- Pros: consistent O(n log n), stable, parallelisable
+- Cons: O(n) extra space needed (not in-place)
+- 1 visual diagram
+
+---
+
+### ⚡ Quick Sort
+- Divide and Conquer: picks a pivot, partitions array around it recursively
+- Step-by-step example: `[10, 80, 30, 90, 40, 50, 70]` (pivot = 70)
+- **Complexity:** O(n log n) average, O(n²) worst case — unstable, in-place
+- Pros: fastest in practice on average, in-place, excellent cache performance
+- Cons: worst-case O(n²) with bad pivot choice, unstable sort
+- 1 visual diagram
+
+---
+
+## ⏱️ Algorithm Complexity Summary
+
+| Algorithm      | Best Case   | Average Case | Worst Case  | Space    | Stable |
+|----------------|-------------|--------------|-------------|----------|--------|
+| Bubble Sort    | O(n)        | O(n²)        | O(n²)       | O(1)     | ✅ Yes |
+| Selection Sort | O(n²)       | O(n²)        | O(n²)       | O(1)     | ❌ No  |
+| Insertion Sort | O(n)        | O(n²)        | O(n²)       | O(1)     | ✅ Yes |
+| Merge Sort     | O(n log n)  | O(n log n)   | O(n log n)  | O(n)     | ✅ Yes |
+| Quick Sort     | O(n log n)  | O(n log n)   | O(n²)       | O(log n) | ❌ No  |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer     | Technology              |
+|-----------|-------------------------|
+| Markup    | HTML5                   |
+| Styling   | Bootstrap 5.3.3 (CDN)   |
+| Script    | Bootstrap JS bundle (CDN)|
+| Images    | Local PNGs              |
+
+No frameworks, no build step, no backend.
+
+---
+
+## 🚀 How to Run
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/vighs08/basichtml2.git
+   ```
+
+2. **Open in browser**
+   ```bash
+   cd basichtml2
+
+   open index.html       # macOS
+   start index.html      # Windows
+   xdg-open index.html   # Linux
+   ```
+
+That's it — no installations needed.
+
+---
+
+## 🧑‍🎓 Who Is This For?
+
+- Students learning Data Structures & Algorithms for the first time
+- Anyone preparing for interviews who needs a quick visual refresher
+- Teachers looking for a clean, visual reference page for sorting algorithms
+
+---
+
+## 📄 License
+
+No license specified. Created for educational purposes.
